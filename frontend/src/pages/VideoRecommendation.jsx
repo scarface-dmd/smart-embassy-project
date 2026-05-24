@@ -16,7 +16,7 @@ const VideoRecommendation = () => {
       setLoading(true);
       setError('');
       try {
-        const response = await axios.get(`http://localhost:5000/api/youtube/channel-videos?category=${selectedCategory}`);
+        const response = await axios.get(`/api/youtube/channel-videos?category=${selectedCategory}`);
         setVideos(response.data);
       } catch (err) {
         setError('No videos found from your channel');
@@ -34,7 +34,7 @@ const VideoRecommendation = () => {
   const filteredVideos = videos;
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
@@ -66,8 +66,8 @@ const VideoRecommendation = () => {
               key={c}
               onClick={() => setSelectedCategory(c)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all transform hover:scale-[1.02]
-                ${selectedCategory === c 
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-500/15' 
+                ${selectedCategory === c
+                  ? 'bg-blue-600 text-white shadow-md shadow-blue-500/15'
                   : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300'}
               `}
             >
@@ -79,7 +79,7 @@ const VideoRecommendation = () => {
 
       <AnimatePresence mode="wait">
         {loading ? (
-          <motion.div 
+          <motion.div
             key="loading"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -90,7 +90,7 @@ const VideoRecommendation = () => {
             <span className="text-xs font-bold">Loading recommended videos...</span>
           </motion.div>
         ) : error ? (
-          <motion.div 
+          <motion.div
             key="error"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -100,7 +100,7 @@ const VideoRecommendation = () => {
             {error}
           </motion.div>
         ) : filteredVideos.length === 0 ? (
-          <motion.div 
+          <motion.div
             key="empty"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -122,7 +122,7 @@ const VideoRecommendation = () => {
           </motion.div>
         ) : (
           /* Videos Grid */
-          <motion.div 
+          <motion.div
             key="grid"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -130,7 +130,7 @@ const VideoRecommendation = () => {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10"
           >
             {filteredVideos.map((vid) => (
-              <motion.div 
+              <motion.div
                 layout
                 whileHover={{ y: -4 }}
                 key={vid._id}
@@ -138,15 +138,15 @@ const VideoRecommendation = () => {
               >
                 {/* Image Thumbnail Container */}
                 <div className="relative overflow-hidden shrink-0">
-                  <img 
-                    src={vid.thumbnail || `https://img.youtube.com/vi/${vid.videoId}/hqdefault.jpg`} 
+                  <img
+                    src={vid.thumbnail || `https://img.youtube.com/vi/${vid.videoId}/hqdefault.jpg`}
                     alt={vid.title}
                     className="w-full h-44 object-cover rounded-t-2xl"
                     onError={(e) => {
                       e.currentTarget.src = `https://img.youtube.com/vi/${vid.videoId}/mqdefault.jpg`;
                     }}
                   />
-                  
+
                   {/* Floating category details */}
                   <span className="absolute top-3 left-3 px-3 py-1 rounded-xl bg-black/60 backdrop-blur-sm text-[8px] font-extrabold text-white uppercase tracking-wider">
                     {vid.category}
