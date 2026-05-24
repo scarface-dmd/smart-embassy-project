@@ -1,0 +1,49 @@
+// Load environment variables immediately at the very top
+require('dotenv').config();
+
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./config/db');
+
+// Connect to Database
+connectDB().then(() => {
+  const seedAdmin = require('./config/seedAdmin');
+  seedAdmin();
+});
+
+const app = express();
+
+// Middlewares
+app.use(cors({
+  origin: ['http://localhost:3000', 'http://localhost:3001'],
+  credentials: true
+}));
+app.use(express.json());
+
+// Mount Routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/complaints', require('./routes/complaints'));
+app.use('/api/emergencies', require('./routes/emergencies'));
+app.use('/api/ai', require('./routes/ai'));
+app.use('/api/videos', require('./routes/videos'));
+app.use('/api/youtube', require('./routes/youtube'));
+
+// Root Route
+app.get('/', (req, res) => {
+  res.json({ message: "Welcome to AI-Based Smart Embassy Support API" });
+});
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+  const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  res.status(statusCode).json({
+    message: err.message,
+    stack: process.env.NODE_ENV === 'production' ? null : err.stack,
+  });
+});
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
