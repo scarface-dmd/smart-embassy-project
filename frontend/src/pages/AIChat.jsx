@@ -8,7 +8,7 @@ import { MessageSquareCode, Send, Sparkles, User, ShieldAlert, Bot, Youtube, Ext
 const AIChat = () => {
   const { t, language } = useLanguage();
   const { user } = useAuth();
-  
+
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
@@ -61,17 +61,16 @@ const AIChat = () => {
       text: text,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
-    
+
     setMessages(prev => [...prev, userMsg]);
     setInputText('');
     setIsTyping(true);
 
     try {
-      const response = await axios.post('http://localhost:5000/api/ai/chat', {
+      const response = await axios.post('https://smart-embassy-project-production.up.railway.app/api/ai/chat', {
         message: text,
         language: language
       });
-
       let uniqueVideos = [];
       if (response.data.videos) {
         const seen = new Set();
@@ -106,7 +105,7 @@ const AIChat = () => {
   };
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0 }}
@@ -135,16 +134,16 @@ const AIChat = () => {
           {messages.map((msg, idx) => {
             const isBot = msg.sender === 'bot';
             return (
-              <motion.div 
-                key={idx} 
+              <motion.div
+                key={idx}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ type: "spring", damping: 25, stiffness: 220 }}
                 className={`flex items-start gap-3 max-w-[85%] ${isBot ? 'self-start' : 'self-end flex-row-reverse'}`}
               >
                 <div className={`h-8.5 w-8.5 rounded-xl flex items-center justify-center shrink-0 shadow-sm font-bold text-xs
-                  ${isBot 
-                    ? 'bg-blue-50 text-blue-600 border border-blue-100' 
+                  ${isBot
+                    ? 'bg-blue-50 text-blue-600 border border-blue-100'
                     : 'bg-indigo-600 text-white shadow-indigo-600/10'}`}
                 >
                   {isBot ? <Bot className="h-4.5 w-4.5" /> : (user?.name?.charAt(0).toUpperCase() || <User className="h-4.5 w-4.5" />)}
@@ -152,8 +151,8 @@ const AIChat = () => {
 
                 <div className="flex flex-col gap-1.5">
                   <div className={`rounded-2xl px-4 py-3.5 text-xs font-semibold leading-relaxed shadow-sm
-                    ${isBot 
-                      ? 'bg-slate-50 text-slate-800 border border-slate-200/50 rounded-tl-sm' 
+                    ${isBot
+                      ? 'bg-slate-50 text-slate-800 border border-slate-200/50 rounded-tl-sm'
                       : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-tr-sm'}`}
                   >
                     <p className="whitespace-pre-line">{msg.text}</p>
@@ -176,10 +175,10 @@ const AIChat = () => {
                             {msg.videos.map((vid) => (
                               <div key={vid._id} className="border border-slate-250/60 rounded-2xl bg-white min-w-[190px] max-w-[190px] overflow-hidden flex flex-col justify-between shrink-0 shadow-sm">
                                 <div className="relative overflow-hidden">
-                                  <img 
-                                    src={vid.thumbnail || `https://img.youtube.com/vi/${vid.videoId}/hqdefault.jpg`} 
-                                    alt={vid.title} 
-                                    className="w-full h-44 object-cover rounded-t-2xl" 
+                                  <img
+                                    src={vid.thumbnail || `https://img.youtube.com/vi/${vid.videoId}/hqdefault.jpg`}
+                                    alt={vid.title}
+                                    className="w-full h-44 object-cover rounded-t-2xl"
                                     onError={(e) => {
                                       e.currentTarget.src = `https://img.youtube.com/vi/${vid.videoId}/mqdefault.jpg`;
                                     }}
@@ -240,7 +239,7 @@ const AIChat = () => {
 
       {/* Quick suggestions */}
       {messages.length === 1 && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
@@ -259,7 +258,7 @@ const AIChat = () => {
       )}
 
       {/* Input Form */}
-      <form 
+      <form
         onSubmit={(e) => {
           e.preventDefault();
           handleSend();

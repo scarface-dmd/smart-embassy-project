@@ -4,16 +4,16 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { 
-  FileWarning, 
-  AlertOctagon, 
-  User, 
-  Building, 
-  Compass, 
-  CreditCard, 
-  Phone, 
-  Clock, 
-  CheckCircle2, 
+import {
+  FileWarning,
+  AlertOctagon,
+  User,
+  Building,
+  Compass,
+  CreditCard,
+  Phone,
+  Clock,
+  CheckCircle2,
   HelpCircle,
   Plus,
   Youtube,
@@ -24,7 +24,7 @@ import {
 const Dashboard = () => {
   const { user } = useAuth();
   const { t } = useLanguage();
-  
+
   const [complaints, setComplaints] = useState([]);
   const [emergencies, setEmergencies] = useState([]);
   const [videos, setVideos] = useState([]);
@@ -45,7 +45,7 @@ const Dashboard = () => {
       }
 
       try {
-        const videosRes = await axios.get('http://localhost:5000/api/youtube/channel-videos');
+        const videosRes = await axios.get('https://smart-embassy-project-production.up.railway.app/api/youtube/channel-videos');
         setVideos(videosRes.data.slice(0, 12));
       } catch (err) {
         console.error("Error fetching channel videos", err);
@@ -87,7 +87,7 @@ const Dashboard = () => {
   }
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
@@ -99,7 +99,7 @@ const Dashboard = () => {
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">{t('userDashboard')}</h1>
           <p className="text-xs text-slate-500 mt-1 font-medium">Manage and track your support tickets, complaints, and emergency SOS</p>
         </div>
-        
+
         <div className="flex gap-3">
           <Link
             to="/labor-complaint"
@@ -121,7 +121,7 @@ const Dashboard = () => {
       {/* Profile Card */}
       <div className="bg-white border border-slate-200/60 rounded-3xl p-8 shadow-sm flex flex-col md:flex-row items-center md:items-stretch gap-8 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-blue-100/30 to-purple-100/30 rounded-bl-[100px] pointer-events-none" />
-        
+
         <div className="h-20 w-20 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/10 font-bold text-2xl shrink-0">
           {user?.name.charAt(0).toUpperCase()}
         </div>
@@ -187,17 +187,17 @@ const Dashboard = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {videos.map((vid) => (
-              <motion.div 
-                key={vid._id} 
+              <motion.div
+                key={vid._id}
                 whileHover={{ y: -4 }}
                 className="border border-slate-150 rounded-2xl overflow-hidden flex flex-col justify-between bg-slate-50/20 shadow-sm hover:shadow-md transition-all group"
               >
                 <div>
                   <div className="relative overflow-hidden">
-                    <img 
-                      src={vid.thumbnail || `https://img.youtube.com/vi/${vid.videoId}/hqdefault.jpg`} 
-                      alt={vid.title} 
-                      className="w-full h-44 object-cover rounded-t-2xl" 
+                    <img
+                      src={vid.thumbnail || `https://img.youtube.com/vi/${vid.videoId}/hqdefault.jpg`}
+                      alt={vid.title}
+                      className="w-full h-44 object-cover rounded-t-2xl"
                       onError={(e) => {
                         e.currentTarget.src = `https://img.youtube.com/vi/${vid.videoId}/mqdefault.jpg`;
                       }}

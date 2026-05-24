@@ -16,7 +16,7 @@ const VideoRecommendation = () => {
       setLoading(true);
       setError('');
       try {
-        const response = await axios.get(`/api/youtube/channel-videos?category=${selectedCategory}`);
+        const response = await axios.get(`https://smart-embassy-project-production.up.railway.app/api/youtube/channel-videos?category=${selectedCategory}`);
         setVideos(response.data);
       } catch (err) {
         setError('No videos found from your channel');
