@@ -15,7 +15,12 @@ const app = express();
 
 // Middlewares
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:3001'],
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'http://localhost:5173',
+    'https://smart-embassy-project.vercel.app'
+  ],
   credentials: true
 }));
 app.use(express.json());
