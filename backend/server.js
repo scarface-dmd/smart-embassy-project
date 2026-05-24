@@ -19,7 +19,8 @@ app.use(cors({
     'http://localhost:3000',
     'http://localhost:3001',
     'http://localhost:5173',
-    'https://smart-embassy-project.vercel.app'
+    'https://smart-embassy-project.vercel.app',
+    'https://smart-embassy-project-35ukjvp-mrm-afkar-s-projects.vercel.app'
   ],
   credentials: true
 }));
